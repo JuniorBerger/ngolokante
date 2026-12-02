@@ -6,118 +6,183 @@
 <title>NGOLOKANTE — HIGHVIE | Téléchargement gratuit</title>
 <meta name="description" content="NGOLOKANTE, le nouveau son de HIGHVIE. La vie m'a ngolokanté, mais je reste debout. Écoute l'extrait et télécharge le MP3 gratuitement.">
 <style>
-  :root{--teal:#1fd8c6;--flame:#ff4a1f;--bg:#0a0f0e;--card:#121917;--line:#22302c;--txt:#f2f5f3;--mut:#b9c6c1}
+  @font-face{font-family:'Anton';src:url('anton.woff2') format('woff2');font-weight:400;font-display:swap}
+  @font-face{font-family:'Lobster';src:url('lobster.woff2') format('woff2');font-weight:400;font-display:swap}
+  @font-face{font-family:'Inter';src:url('inter.woff2') format('woff2');font-weight:100 900;font-display:swap}
+  :root{--teal:#1fd8c6;--flame:#ff3b1f;--bg:#0c0c0d;--panel:#141415;--card:#17181a;--line:#26272b;--txt:#f4f4f4;--mut:#b7bcbb}
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
-  body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--txt);line-height:1.6}
-  .wrap{max-width:760px;margin:0 auto;padding:0 20px}
+  body{font-family:'Inter',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--txt);line-height:1.6}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+  h1,h2,.cond{font-family:'Anton',sans-serif;text-transform:uppercase;font-weight:400}
+  .script{font-family:'Lobster',cursive;text-transform:none}
+  /* NAV */
+  nav{position:absolute;top:0;left:0;right:0;z-index:20}
+  .nav-in{max-width:1180px;margin:0 auto;padding:20px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .nav-links{display:flex;gap:26px}
+  .nav-links a{color:#e8e8e8;text-decoration:none;font-size:13.5px;font-weight:600;letter-spacing:.4px}
+  .nav-links a:hover{color:var(--teal)}
+  .brand{font-family:'Lobster',cursive;font-size:30px;color:#fff;text-decoration:none;line-height:1}
+  .brand span{color:var(--flame)}
+  .nav-cta{background:var(--flame);color:#fff;font-weight:800;font-size:13.5px;padding:11px 22px;border-radius:6px;text-decoration:none;letter-spacing:.4px;white-space:nowrap}
+  @media(max-width:760px){.nav-links{display:none}.brand{font-size:25px}}
   /* HERO */
-  .hero{position:relative;text-align:center;padding:84px 20px 64px;overflow:hidden}
+  .hero{position:relative;text-align:center;padding:150px 20px 84px;overflow:hidden}
   .hero .scene{position:absolute;inset:0;perspective:1100px;overflow:hidden}
-  .hero .layer{position:absolute;inset:-4%;background:url('cover-ngolokante.jpg') center/cover no-repeat;will-change:transform}
-  .hero .layer.far{filter:blur(14px) brightness(.5) saturate(1.25);transform:scale(1.12)}
-  .hero .layer.mid{opacity:.34;filter:brightness(.75);transform:scale(1.05)}
-  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,15,14,.30),rgba(10,15,14,.90));z-index:1}
+  .hero .layer{position:absolute;inset:-4%;background:url('cover-ngolokante.jpg') center 30%/cover no-repeat;will-change:transform}
+  .hero .layer.far{filter:blur(13px) brightness(.42) saturate(1.25);transform:scale(1.14)}
+  .hero .layer.mid{opacity:.5;filter:brightness(.6);transform:scale(1.05)}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,12,13,.45),rgba(12,12,13,.72) 55%,var(--bg));z-index:1}
   #embers{position:absolute;inset:0;z-index:1;pointer-events:none}
-  .hero .inner{position:relative;z-index:2}
-  /* CARTE COVER 3D */
-  .card3d-wrap{perspective:1100px;width:min(340px,78vw);margin:6px auto 30px}
-  .card3d{position:relative;transform-style:preserve-3d;will-change:transform;border-radius:16px}
-  .card3d img{display:block;width:100%;border-radius:16px;border:2px solid rgba(31,216,198,.65)}
-  .card3d .glow{position:absolute;inset:-8%;border-radius:24px;background:radial-gradient(closest-side,rgba(255,74,31,.5),rgba(31,216,198,.22) 55%,transparent 75%);filter:blur(18px);z-index:-1;opacity:.55}
-  .card3d .shine{position:absolute;inset:0;border-radius:16px;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.22) 48%,transparent 62%);mix-blend-mode:screen;pointer-events:none}
-  .card3d .depth{position:absolute;left:50%;bottom:-16px;transform:translateX(-50%) translateZ(-46px);font-weight:900;font-size:15px;letter-spacing:6px;color:rgba(31,216,198,.5);white-space:nowrap}
-  .float{animation:floaty 7s ease-in-out infinite}
-  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
-  .badge{display:inline-block;border:1px solid var(--teal);color:var(--teal);font-size:12px;letter-spacing:3px;padding:8px 18px;border-radius:30px;margin-bottom:22px;font-weight:700;background:rgba(10,15,14,.55)}
-  h1{font-size:54px;line-height:1.05;letter-spacing:2px;color:#fff;text-shadow:0 0 26px rgba(31,216,198,.35)}
-  h1 span{color:var(--teal)}
-  .sub{font-size:19px;color:#e6efec;max-width:540px;margin:14px auto 8px}
+  .hero .inner{position:relative;z-index:2;max-width:900px;margin:0 auto}
+  .hero .script{display:block;font-size:clamp(44px,8vw,74px);color:#fff;line-height:1;text-shadow:0 4px 30px rgba(0,0,0,.6)}
+  .hero .script small{display:block;font-family:'Inter',sans-serif;font-size:11px;letter-spacing:5px;font-weight:800;color:var(--teal);margin-bottom:10px}
+  h1{font-size:clamp(52px,11.5vw,118px);line-height:.98;letter-spacing:1px;color:#fff;margin:16px 0 18px;text-shadow:0 0 34px rgba(31,216,198,.30)}
+  h1 .kante{color:var(--teal)}
+  .sub{font-size:17.5px;color:#dfe3e1;max-width:600px;margin:0 auto 10px}
   .sub b{color:var(--teal)}
-  .credits{font-size:13.5px;color:var(--mut);margin-bottom:30px;letter-spacing:1px}
-  .cta{display:inline-block;background:var(--flame);color:#fff;font-weight:800;font-size:18px;padding:16px 38px;border-radius:12px;text-decoration:none;margin:6px 0;box-shadow:0 8px 30px rgba(255,74,31,.35);transition:transform .15s ease, box-shadow .15s ease}
-  .cta:hover{transform:translateY(-2px);box-shadow:0 12px 36px rgba(255,74,31,.45)}
-  .cta small{display:block;font-weight:400;font-size:13px;opacity:.92}
-  .cta.teal{background:var(--teal);color:#06231f;box-shadow:0 8px 30px rgba(31,216,198,.28)}
+  .credits{font-size:12.5px;color:var(--mut);letter-spacing:2.5px;margin-bottom:32px;font-weight:600}
+  .btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .btn{display:inline-block;font-weight:800;font-size:15.5px;padding:15px 32px;border-radius:6px;text-decoration:none;letter-spacing:.3px;cursor:pointer;border:1px solid transparent;transition:transform .15s ease}
+  .btn:hover{transform:translateY(-2px)}
+  .btn.flame{background:var(--flame);color:#fff;box-shadow:0 10px 30px rgba(255,59,31,.35)}
+  .btn.ghost{background:rgba(12,12,13,.35);color:#fff;border-color:rgba(255,255,255,.55)}
   /* PLAYER */
-  .player{max-width:560px;margin:34px auto 0;background:rgba(18,25,23,.92);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:flex;align-items:center;gap:16px;text-align:left}
-  .pbtn{flex:none;width:58px;height:58px;border-radius:50%;border:none;background:var(--teal);color:#06231f;font-size:24px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .15s ease}
-  .pbtn:hover{transform:scale(1.06)}
+  .player{max-width:560px;margin:36px auto 0;background:rgba(16,17,19,.92);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;align-items:center;gap:16px;text-align:left}
+  .pbtn{flex:none;width:56px;height:56px;border-radius:50%;border:none;background:var(--teal);color:#04231e;font-size:23px;cursor:pointer;display:flex;align-items:center;justify-content:center}
   .pinfo{flex:1;min-width:0}
-  .pinfo .t{font-weight:800;font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .pinfo .a{font-size:13px;color:var(--mut)}
-  .eq{display:flex;gap:3px;align-items:flex-end;height:22px;margin-top:6px}
-  .eq i{display:block;width:4px;height:6px;background:var(--teal);border-radius:2px;opacity:.85}
-  .playing .eq i{animation:eq 0.9s ease-in-out infinite}
+  .pinfo .t{font-weight:800;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pinfo .a{font-size:12.5px;color:var(--mut)}
+  .eq{display:flex;gap:3px;align-items:flex-end;height:20px;margin-top:5px}
+  .eq i{display:block;width:4px;height:6px;background:var(--teal);border-radius:2px}
+  .playing .eq i{animation:eq .9s ease-in-out infinite}
   .eq i:nth-child(2){animation-delay:.15s}.eq i:nth-child(3){animation-delay:.3s}.eq i:nth-child(4){animation-delay:.45s}.eq i:nth-child(5){animation-delay:.6s}.eq i:nth-child(6){animation-delay:.25s}.eq i:nth-child(7){animation-delay:.5s}
-  @keyframes eq{0%,100%{height:6px}50%{height:22px}}
+  @keyframes eq{0%,100%{height:6px}50%{height:20px}}
   .ptime{font-size:12.5px;color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap}
-  .pbar{height:5px;background:#24322e;border-radius:3px;margin-top:8px;overflow:hidden}
+  .pbar{height:5px;background:#26272b;border-radius:3px;margin-top:7px;overflow:hidden}
   .pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--flame))}
   /* SECTIONS */
-  section{padding:48px 0;border-top:1px solid var(--line)}
-  h2{font-size:24px;color:var(--teal);letter-spacing:2px;margin:0 0 24px;text-align:center}
-  .cover{width:100%;max-width:430px;display:block;margin:0 auto 24px;border-radius:14px;border:2px solid var(--teal);box-shadow:0 14px 44px rgba(0,0,0,.5)}
-  ul.pack{list-style:none;margin:0 0 20px}
-  ul.pack li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:10px;font-size:16px}
-  ul.pack li b{color:var(--teal)}
-  .price{text-align:center;font-size:22px;font-weight:800;margin:18px 0}
-  .price .tag{display:inline-block;background:var(--teal);color:#06231f;padding:10px 26px;border-radius:10px;letter-spacing:1px}
-  .center{text-align:center}
-  .steps{display:grid;gap:12px}
-  .step{background:var(--card);border-left:4px solid var(--teal);border-radius:8px;padding:14px 16px;font-size:15px}
-  .step b{color:var(--teal)}
-  .artiste{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
-  .artiste img{width:150px;height:150px;object-fit:cover;border-radius:50%;border:3px solid var(--teal)}
-  .artiste p{flex:1;min-width:240px;font-size:15px;color:#dbe4e0}
-  .artiste p b{color:var(--teal)}
+  section{padding:78px 0}
+  .sec-head{text-align:center;max-width:640px;margin:0 auto 46px}
+  .sec-head .diamond{color:var(--flame);font-size:19px;display:block;margin-bottom:12px}
+  h2{font-size:clamp(32px,5.4vw,46px);letter-spacing:1px;color:#fff;margin-bottom:14px}
+  h2 span{color:var(--teal)}
+  .sec-head p{color:var(--mut);font-size:15.5px}
+  /* POURQUOI */
+  .why{display:grid;grid-template-columns:1fr 1fr;gap:54px;align-items:center}
+  @media(max-width:860px){.why{grid-template-columns:1fr}}
+  .why h2{text-align:left}
+  .why .lead{color:var(--mut);font-size:15.5px;margin-bottom:30px}
+  .feat{display:flex;gap:16px;margin-bottom:26px}
+  .feat .ic{flex:none;width:46px;height:46px;border:1px solid var(--line);border-radius:10px;display:flex;align-items:center;justify-content:center;background:var(--panel)}
+  .feat .ic svg{width:23px;height:23px;stroke:var(--flame);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .feat h3{font-family:'Anton',sans-serif;font-size:17px;letter-spacing:1.2px;color:#fff;margin-bottom:4px}
+  .feat p{color:var(--mut);font-size:14.5px}
+  .collage{position:relative;min-height:480px}
+  .collage .main{position:absolute;top:0;right:0;width:72%;border-radius:8px;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+  .collage .over{position:absolute;left:0;bottom:0;width:52%;border-radius:8px;border:6px solid var(--bg);box-shadow:0 24px 60px rgba(0,0,0,.55)}
+  .collage .tagcard{position:absolute;right:6%;bottom:9%;background:var(--flame);color:#fff;font-family:'Anton',sans-serif;letter-spacing:1.5px;font-size:14px;padding:12px 18px;border-radius:6px;box-shadow:0 14px 34px rgba(255,59,31,.4)}
+  @media(max-width:860px){.collage{min-height:420px}}
+  /* SERVICES / PACK */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media(max-width:860px){.cards{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);padding:38px 26px 30px;text-align:center}
+  .card .ic{margin-bottom:18px}
+  .card .ic svg{width:40px;height:40px;stroke:var(--teal);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+  .card h3{font-family:'Anton',sans-serif;font-size:19px;letter-spacing:1.5px;color:#fff;margin-bottom:10px}
+  .card p{color:var(--mut);font-size:14.5px;margin-bottom:20px}
+  .card .from{font-size:12px;color:var(--mut);letter-spacing:1px}
+  .card .price{font-family:'Anton',sans-serif;font-size:19px;color:var(--flame);letter-spacing:1px}
+  .sec-btns{display:flex;gap:14px;justify-content:center;margin-top:38px;flex-wrap:wrap}
+  /* ÉTAPES */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  @media(max-width:860px){.steps{grid-template-columns:1fr 1fr}}
+  @media(max-width:520px){.steps{grid-template-columns:1fr}}
+  .step{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--teal);padding:22px 18px}
+  .step .n{font-family:'Anton',sans-serif;font-size:30px;color:var(--flame);display:block;margin-bottom:8px}
+  .step p{font-size:14.5px;color:#dfe3e1}
+  .step b{color:#fff}
   /* PAROLES */
-  .lyrics{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px 24px;font-size:15.5px;color:#dbe4e0;white-space:pre-line;max-height:300px;overflow:hidden;position:relative;transition:max-height .5s ease}
-  .lyrics.open{max-height:4000px}
-  .lyrics::after{content:"";position:absolute;left:0;right:0;bottom:0;height:90px;background:linear-gradient(180deg,rgba(18,25,23,0),var(--card));transition:opacity .3s}
+  .lyrics{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:28px 26px;font-size:15.5px;color:#dfe3e1;white-space:pre-line;max-height:300px;overflow:hidden;position:relative;transition:max-height .5s ease;max-width:760px;margin:0 auto}
+  .lyrics.open{max-height:4200px}
+  .lyrics::after{content:"";position:absolute;left:0;right:0;bottom:0;height:90px;background:linear-gradient(180deg,rgba(20,20,21,0),var(--panel));transition:opacity .3s}
   .lyrics.open::after{opacity:0}
-  .lyrics h3{color:var(--teal);letter-spacing:2px;font-size:15px;margin-bottom:14px}
-  .toggle{display:inline-block;margin-top:16px;background:none;border:1px solid var(--teal);color:var(--teal);font-weight:700;font-size:14.5px;padding:11px 26px;border-radius:10px;cursor:pointer}
-  .faq{margin-bottom:14px;background:var(--card);border-radius:10px;padding:16px}
-  .faq b{color:var(--teal);display:block;margin-bottom:6px}
-  .faq p{font-size:15px;color:#dbe4e0}
-  .share{margin-top:8px}
-  .share a{display:inline-block;background:#25D366;color:#fff;font-weight:700;font-size:15px;padding:12px 26px;border-radius:10px;text-decoration:none}
-  footer{text-align:center;padding:30px 20px 110px;color:#77837e;font-size:13px;border-top:1px solid var(--line)}
-  /* BARRE LECTEUR FIXE */
-  .stickybar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(10,15,14,.94);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:10px 16px;display:flex;align-items:center;gap:14px;transform:translateY(110%);transition:transform .35s ease}
+  .lyrics h3{font-family:'Anton',sans-serif;color:var(--teal);letter-spacing:2px;font-size:15px;margin-bottom:14px}
+  .toggle{display:inline-block;margin-top:18px;background:none;border:1px solid var(--teal);color:var(--teal);font-weight:700;font-size:14.5px;padding:11px 26px;border-radius:6px;cursor:pointer}
+  .center{text-align:center}
+  /* ARTISTE */
+  .artiste{display:flex;gap:28px;align-items:center;flex-wrap:wrap;max-width:820px;margin:0 auto}
+  .artiste img{width:170px;height:170px;object-fit:cover;border-radius:50%;border:3px solid var(--teal)}
+  .artiste .txt{flex:1;min-width:250px}
+  .artiste .script{font-size:40px;color:#fff;display:block;margin-bottom:8px}
+  .artiste p{font-size:15.5px;color:#dfe3e1}
+  .artiste p b{color:var(--teal)}
+  /* FAQ */
+  .faq{max-width:760px;margin:0 auto 14px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+  .faq b{color:var(--teal);display:block;margin-bottom:6px;font-size:15.5px}
+  .faq p{font-size:15px;color:#dfe3e1}
+  /* ACCÈS / FORMULAIRE */
+  .gate{max-width:560px;margin:0 auto;background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--flame);padding:32px 28px}
+  .gate label{display:block;font-size:13px;font-weight:700;letter-spacing:.6px;color:#e8e8e8;margin:16px 0 7px;text-transform:uppercase}
+  .gate label span{color:var(--mut);font-weight:400;text-transform:none;letter-spacing:0}
+  .gate input{width:100%;background:#0c0c0d;border:1px solid var(--line);border-radius:6px;color:#fff;font-size:16px;padding:13px 14px;font-family:inherit}
+  .gate input:focus{outline:none;border-color:var(--teal)}
+  .gate .or{text-align:center;color:var(--mut);font-size:12.5px;letter-spacing:2px;margin-top:16px;font-weight:700}
+  .gate .send{width:100%;margin-top:24px;background:var(--flame);color:#fff;border:none;font-weight:800;font-size:16.5px;padding:16px;border-radius:6px;cursor:pointer;letter-spacing:.3px}
+  .gate .send:disabled{opacity:.55;cursor:wait}
+  .gate .err{display:none;color:#ff7a5c;font-size:14px;margin-top:14px;text-align:center}
+  .gate .note{color:var(--mut);font-size:12.5px;text-align:center;margin-top:14px}
+  .gate-done{display:none;text-align:center}
+  .gate-done .big{font-family:'Anton',sans-serif;font-size:24px;letter-spacing:1px;color:#fff;margin-bottom:10px}
+  .gate-done p{color:var(--mut);font-size:15px;margin-bottom:22px}
+  .share{margin-top:16px}
+  .share a{display:inline-block;background:#25D366;color:#fff;font-weight:700;font-size:15px;padding:12px 26px;border-radius:6px;text-decoration:none}
+  footer{text-align:center;padding:34px 20px 110px;color:#7a807d;font-size:13px;border-top:1px solid var(--line)}
+  /* BARRE FIXE */
+  .stickybar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(10,10,11,.95);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:10px 16px;display:flex;align-items:center;gap:14px;transform:translateY(110%);transition:transform .35s ease}
   .stickybar.show{transform:translateY(0)}
-  .stickybar img{width:46px;height:46px;border-radius:8px;object-fit:cover}
+  .stickybar img{width:46px;height:46px;border-radius:6px;object-fit:cover}
   .stickybar .sinfo{flex:1;min-width:0}
   .stickybar .sinfo .t{font-weight:800;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .stickybar .sinfo .a{font-size:12px;color:var(--mut)}
-  .stickybar .dl{background:var(--flame);color:#fff;font-weight:800;font-size:14px;padding:11px 20px;border-radius:9px;text-decoration:none;white-space:nowrap}
+  .stickybar .dl{background:var(--flame);color:#fff;font-weight:800;font-size:14px;padding:11px 20px;border-radius:6px;text-decoration:none;white-space:nowrap}
   .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
   .reveal.vis{opacity:1;transform:none}
-  @media(max-width:560px){h1{font-size:38px}.hero{padding:64px 16px 52px}}
 </style>
 </head>
 <body>
 
-<div class="hero">
+<nav>
+  <div class="nav-in">
+    <div class="nav-links">
+      <a href="#son">Le son</a>
+      <a href="#pack">Le pack</a>
+      <a href="#paroles">Paroles</a>
+    </div>
+    <a class="brand" href="#">Highvie<span>.</span></a>
+    <div class="nav-links">
+      <a href="#artiste">L'artiste</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <a class="nav-cta" href="#acces">Télécharger</a>
+  </div>
+</nav>
+
+<header class="hero" id="son">
   <div class="scene" id="scene">
     <div class="layer far" data-depth="10"></div>
     <div class="layer mid" data-depth="22"></div>
   </div>
   <canvas id="embers"></canvas>
   <div class="inner">
-    <div class="badge">SINGLE &mdash; HIGHVIE</div>
-    <div class="card3d-wrap float">
-      <div class="card3d" id="card3d">
-        <div class="glow" id="cardGlow"></div>
-        <img src="cover-ngolokante.jpg" alt="Pochette NGOLOKANTE, la case en bois et les artistes">
-        <div class="shine"></div>
-        <div class="depth">HIGHVIE &middot; NGOLOKANTE</div>
-      </div>
-    </div>
-    <h1>NGOLO<span>KANTE</span></h1>
+    <span class="script"><small>SINGLE &middot; 2026</small>Highvie</span>
+    <h1 id="bigTitle">NGOLO<span class="kante">KANTE</span></h1>
     <p class="sub">La vie m'a ngolokanté, mais <b>je reste debout</b>. Le son de ceux qui encaissent les coups durs et gardent la tête haute.</p>
     <p class="credits">FEAT. TOMMY &middot; PROD. STARDECKSOUND</p>
+    <div class="btns">
+      <a class="btn flame" href="#acces">Télécharger gratuitement</a>
+      <button class="btn ghost" id="listenBtn">Écouter l'extrait</button>
+    </div>
 
     <div class="player" id="playerBox">
       <button class="pbtn" id="playBtn" aria-label="Écouter l'extrait">&#9654;</button>
@@ -130,42 +195,120 @@
       <div class="ptime"><span id="cur">0:00</span> / 0:30</div>
     </div>
     <audio id="audio" src="extrait-ngolokante-30s.mp3" preload="metadata"></audio>
-
-    <div style="margin-top:30px">
-      <a class="cta" href="https://pixltlue.mychariow.shop/" target="_blank" rel="noopener">Télécharger le son gratuitement<small>MP3 complet, 3 min 07, via la boutique officielle</small></a>
-    </div>
   </div>
-</div>
+</header>
 
 <section class="reveal">
+  <div class="wrap why">
+    <div>
+      <h2>Pourquoi ce <span>son</span></h2>
+      <p class="lead">NGOLOKANTE raconte la vraie vie : les coins mouvementés, les rêves qui n'existent qu'à la télévision, et la force de continuer quand même.</p>
+      <div class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 2v3M12 5c-4 0-7 2.5-7 6 0 2.4 1.4 4.2 3.5 5.3L12 21l3.5-4.7C17.6 15.2 19 13.4 19 11c0-3.5-3-6-7-6z"/></svg></div>
+        <div><h3>UN TEXTE QUI PARLE VRAI</h3><p>Les coups durs, les galères du quartier, les gens qui te salissent, et la tête qu'on garde haute malgré tout.</p></div>
+      </div>
+      <div class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3c1 3-2 4.5-2 7a4.5 4.5 0 0 0 9 0c0-1.5-.5-2.6-1.2-3.8-.9 1-1.6 1.6-2.3 2C15.8 6.4 14.5 4.4 12 3zM9.5 21a6.5 6.5 0 0 1-4-6c0-1 .3-2 .8-2.8"/></svg></div>
+        <div><h3>UNE PROD QUI FRAPPE</h3><p>Signée stardeckSound, taillée pour le refrain qui reste en tête : « Ngolokanté, la vie là m'a ngolokanté ».</p></div>
+      </div>
+      <div class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5M16 5.5a3.2 3.2 0 0 1 0 5.9M17.8 15.4c1.6.7 2.7 2.2 3.1 4.6"/></svg></div>
+        <div><h3>LE COUPLET DE TOMMY</h3><p>« La vie c'est pas le Nesquik » : Tommy déboule à 16 h 3/4, sort du boulot, et front comme tout le monde.</p></div>
+      </div>
+      <a class="btn flame" href="#acces">Je veux le son</a>
+    </div>
+    <div class="collage">
+      <img class="main" src="cover-ngolokante.jpg" alt="Pochette officielle NGOLOKANTE">
+      <img class="over" src="portrait-highvie.jpg" alt="HIGHVIE">
+      <div class="tagcard">MP3 &middot; 3 MIN 07</div>
+    </div>
+  </div>
+</section>
+
+<section class="reveal" id="pack" style="background:#0f0f10;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
   <div class="wrap">
-    <h2>CE QUE TU RE&Ccedil;OIS</h2>
-    <img class="cover" src="cover-ngolokante.jpg" alt="Cover officielle NGOLOKANTE">
-    <ul class="pack">
-      <li><b>Le MP3 complet</b> de NGOLOKANTE (3 min 07), pochette intégrée, lisible sur tous les téléphones</li>
-      <li><b>Les paroles officielles</b>, refrain et couplet de Tommy inclus</li>
-      <li><b>100 % gratuit</b> : aucun paiement, tu laisses juste ton contact sur la boutique</li>
-    </ul>
-    <div class="price"><span class="tag">GRATUIT</span></div>
-    <div class="center"><a class="cta" href="https://pixltlue.mychariow.shop/" target="_blank" rel="noopener">Je télécharge</a></div>
+    <div class="sec-head">
+      <span class="diamond">&#9670;</span>
+      <h2>Ce que tu <span>reçois</span></h2>
+      <p>Le pack complet du single, en téléchargement immédiat, sans rien payer.</p>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M9 18V6l10-2v11.5"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15.5" r="2.5"/></svg></div>
+        <h3>LE MP3 COMPLET</h3>
+        <p>Le titre en entier, 3 min 07, pochette intégrée, lisible sur tous les téléphones et lecteurs.</p>
+        <div class="from">PRIX</div><div class="price">GRATUIT</div>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7M9 8h3"/></svg></div>
+        <h3>LES PAROLES</h3>
+        <p>Les paroles officielles du titre, refrain et couplet de Tommy, à lire et à reprendre en chœur.</p>
+        <div class="from">PRIX</div><div class="price">GRATUIT</div>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 4v10m0 0l-4-4m4 4l4-4"/><path d="M4 17v3h16v-3"/></svg></div>
+        <h3>ACCÈS IMMÉDIAT</h3>
+        <p>Tu laisses ton contact sur la boutique officielle et le téléchargement démarre tout de suite.</p>
+        <div class="from">PRIX</div><div class="price">GRATUIT</div>
+      </div>
+    </div>
+    <div class="sec-btns">
+      <a class="btn flame" href="#acces">Télécharger le pack</a>
+      <a class="btn ghost" href="#paroles" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.4)">Lire les paroles</a>
+    </div>
   </div>
 </section>
 
 <section class="reveal">
   <div class="wrap">
-    <h2>COMMENT &Ccedil;A MARCHE</h2>
+    <div class="sec-head">
+      <span class="diamond">&#9670;</span>
+      <h2>Comment ça <span>marche</span></h2>
+    </div>
     <div class="steps">
-      <div class="step"><b>1.</b> Clique sur <b>Télécharger</b></div>
-      <div class="step"><b>2.</b> Laisse ton contact sur la <b>boutique officielle HIGHVIE</b> (Chariow)</div>
-      <div class="step"><b>3.</b> Télécharge ton <b>MP3</b> immédiatement</div>
-      <div class="step"><b>4.</b> Écoute-le <b>partout</b>, sans connexion</div>
+      <div class="step"><span class="n">01</span><p>Clique sur <b>Télécharger</b></p></div>
+      <div class="step"><span class="n">02</span><p>Renseigne ton <b>numéro WhatsApp</b> ou ton <b>adresse e-mail</b></p></div>
+      <div class="step"><span class="n">03</span><p>Le téléchargement se débloque : récupère ton <b>MP3</b></p></div>
+      <div class="step"><span class="n">04</span><p>Écoute-le <b>partout</b>, sans connexion</p></div>
     </div>
   </div>
 </section>
 
-<section class="reveal">
+<section class="reveal" id="acces" style="background:#0f0f10;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
   <div class="wrap">
-    <h2>PAROLES</h2>
+    <div class="sec-head">
+      <span class="diamond">&#9670;</span>
+      <h2>Reçois le <span>son</span></h2>
+      <p>Pour recevoir NGOLOKANTE, renseigne ton numéro WhatsApp ou ton adresse e-mail. Un seul des deux suffit, et le téléchargement se débloque tout de suite.</p>
+    </div>
+    <div class="gate">
+      <form id="leadForm" novalidate>
+        <label for="f-name">Ton nom <span>(optionnel)</span></label>
+        <input id="f-name" name="nom" type="text" autocomplete="name" placeholder="Ton nom ou ton blaze">
+        <label for="f-wa">Numéro WhatsApp</label>
+        <input id="f-wa" name="whatsapp" type="tel" autocomplete="tel" placeholder="Ex : 07 00 00 00 00">
+        <div class="or">OU</div>
+        <label for="f-mail">Adresse e-mail</label>
+        <input id="f-mail" name="email" type="email" autocomplete="email" placeholder="Ex : tonmail@exemple.com">
+        <button class="send" id="sendBtn" type="submit">Débloquer le téléchargement</button>
+        <p class="err" id="formErr"></p>
+        <p class="note">Zéro spam. Tes coordonnées servent uniquement à t'envoyer le son et les prochaines sorties de HIGHVIE.</p>
+      </form>
+      <div class="gate-done" id="gateDone">
+        <div class="big">C'EST À TOI.</div>
+        <p>Merci ! Ton accès est débloqué : clique ci-dessous pour télécharger le MP3 complet de NGOLOKANTE sur la boutique officielle.</p>
+        <a class="btn flame" href="https://pixltlue.mychariow.shop/" target="_blank" rel="noopener">Télécharger le MP3</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="reveal" id="paroles" style="background:#0f0f10;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="diamond">&#9670;</span>
+      <h2>Les <span>paroles</span></h2>
+    </div>
     <div class="lyrics" id="lyrics"><h3>NGOLOKANTE &mdash; PAROLES</h3>Ngolo...kantéeh
 La vie là m'a ngolo skireinnnne
 Ngolo...kanté
@@ -214,35 +357,44 @@ Hmmmmm! hmmmmm! hmmm! Hmm! hmm! hmm! hmmm!</div>
   </div>
 </section>
 
-<section class="reveal">
+<section class="reveal" id="artiste">
   <div class="wrap">
-    <h2>L'ARTISTE</h2>
+    <div class="sec-head">
+      <span class="diamond">&#9670;</span>
+      <h2>L'<span>artiste</span></h2>
+    </div>
     <div class="artiste">
       <img src="portrait-highvie.jpg" alt="HIGHVIE">
-      <p><b>HIGHVIE.</b> Sa musique parle de la vraie vie : les coups durs, les quartiers mouvementés, les rêves qui n'existent qu'à la télévision. Et une conviction qui revient comme un refrain : serrer les dents, avancer, garder la tête haute. <b>NGOLOKANTE, c'est ça : la vie frappe, on reste debout.</b></p>
+      <div class="txt">
+        <span class="script">Highvie</span>
+        <p>Sa musique parle de la vraie vie : les coups durs, les quartiers mouvementés, les rêves qui n'existent qu'à la télévision. Et une conviction qui revient comme un refrain : serrer les dents, avancer, garder la tête haute. <b>NGOLOKANTE, c'est ça : la vie frappe, on reste debout.</b></p>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="reveal">
+<section class="reveal" id="faq" style="background:#0f0f10;border-top:1px solid var(--line)">
   <div class="wrap">
-    <h2>QUESTIONS FR&Eacute;QUENTES</h2>
-    <div class="faq"><b>Le son est vraiment gratuit ?</b><p>Oui, 100 % gratuit. Tu laisses ton contact sur la boutique officielle et tu télécharges le MP3 complet tout de suite.</p></div>
+    <div class="sec-head">
+      <span class="diamond">&#9670;</span>
+      <h2>Questions <span>fréquentes</span></h2>
+    </div>
+    <div class="faq"><b>Le son est vraiment gratuit ?</b><p>Oui, 100 % gratuit. Tu renseignes ton numéro WhatsApp ou ton adresse e-mail, le téléchargement se débloque, et tu récupères le MP3 complet tout de suite.</p></div>
     <div class="faq"><b>C'est quel format ?</b><p>MP3 (3 min 07), pochette intégrée, lisible sur tous les téléphones et lecteurs, sans application.</p></div>
     <div class="faq"><b>Qui a produit le son ?</b><p>La prod est signée stardeckSound, avec un couplet de Tommy.</p></div>
-    <div class="center" style="margin-top:24px">
-      <a class="cta" href="https://pixltlue.mychariow.shop/" target="_blank" rel="noopener">Télécharger NGOLOKANTE</a>
-      <div class="share"><a href="https://wa.me/?text=%C3%89coute%20NGOLOKANTE%20de%20HIGHVIE%2C%20t%C3%A9l%C3%A9chargement%20gratuit%20%3A%20https%3A%2F%2Fpixltlue.mychariow.shop%2F" target="_blank" rel="noopener">Partager sur WhatsApp</a></div>
+    <div class="center" style="margin-top:26px">
+      <a class="btn flame" href="#acces">Télécharger NGOLOKANTE</a>
+      <div class="share"><a href="https://wa.me/?text=%C3%89coute%20NGOLOKANTE%20de%20HIGHVIE%2C%20t%C3%A9l%C3%A9chargement%20gratuit%20%3A%20https%3A%2F%2Fjuniorberger.github.io%2Fngolokante%2F" target="_blank" rel="noopener">Partager sur WhatsApp</a></div>
     </div>
   </div>
 </section>
 
-<footer>&copy; 2026 HIGHVIE &middot; Boutique officielle : pixltlue.mychariow.shop</footer>
+<footer>&copy; 2026 HIGHVIE &middot; NGOLOKANTE &middot; Tous droits réservés</footer>
 
 <div class="stickybar" id="stickybar">
   <img src="cover-ngolokante.jpg" alt="NGOLOKANTE">
   <div class="sinfo"><div class="t">NGOLOKANTE — HIGHVIE</div><div class="a">Téléchargement gratuit</div></div>
-  <a class="dl" href="https://pixltlue.mychariow.shop/" target="_blank" rel="noopener">Télécharger</a>
+  <a class="dl" href="#acces">Télécharger</a>
 </div>
 
 <script>
@@ -252,8 +404,11 @@ Hmmmmm! hmmmmm! hmmm! Hmm! hmm! hmm! hmmm!</div>
   var fill = document.getElementById('pfill');
   var cur = document.getElementById('cur');
   function fmt(s){ s = Math.floor(s||0); return '0:' + (s<10?'0':'') + s; }
-  btn.addEventListener('click', function(){
-    if (audio.paused) { audio.play(); } else { audio.pause(); }
+  function togglePlay(){ if (audio.paused) { audio.play(); } else { audio.pause(); } }
+  btn.addEventListener('click', togglePlay);
+  document.getElementById('listenBtn').addEventListener('click', function(){
+    box.scrollIntoView({behavior:'smooth', block:'center'});
+    if (audio.paused) { setTimeout(function(){ audio.play(); }, 350); }
   });
   audio.addEventListener('play', function(){ btn.innerHTML = '&#10073;&#10073;'; box.classList.add('playing'); });
   audio.addEventListener('pause', function(){ btn.innerHTML = '&#9654;'; box.classList.remove('playing'); });
@@ -268,24 +423,19 @@ Hmmmmm! hmmmmm! hmmm! Hmm! hmm! hmm! hmmm!</div>
     var open = lyr.classList.toggle('open');
     lyrBtn.textContent = open ? 'Masquer les paroles' : 'Lire toutes les paroles';
   });
-  /* ===== SCÈNE 3D : parallaxe du décor + carte pochette inclinable ===== */
-  var card = document.getElementById('card3d');
-  var glow = document.getElementById('cardGlow');
-  var layers = document.querySelectorAll('#scene .layer');
-  var tRX = 0, tRY = 0, cRX = 0, cRY = 0, tPX = 0, tPY = 0, cPX = 0, cPY = 0;
+  /* ===== PARALLAXE DU DÉCOR + BRAISES + TITRE AUDIO-RÉACTIF ===== */
   var hero = document.querySelector('.hero');
+  var title = document.getElementById('bigTitle');
+  var layers = document.querySelectorAll('#scene .layer');
+  var tPX = 0, tPY = 0, cPX = 0, cPY = 0;
   hero.addEventListener('pointermove', function(e){
     var r = hero.getBoundingClientRect();
-    var nx = (e.clientX - r.left) / r.width - .5;
-    var ny = (e.clientY - r.top) / r.height - .5;
-    tRY = nx * 17; tRX = -ny * 13; tPX = nx; tPY = ny;
+    tPX = (e.clientX - r.left) / r.width - .5;
+    tPY = (e.clientY - r.top) / r.height - .5;
   });
-  hero.addEventListener('pointerleave', function(){ tRX = 0; tRY = 0; tPX = 0; tPY = 0; });
-  /* ===== BRAISES : particules inspirées des flammes du titre ===== */
+  hero.addEventListener('pointerleave', function(){ tPX = 0; tPY = 0; });
   var cv = document.getElementById('embers'), cx = cv.getContext('2d'), parts = [], W = 0, H = 0;
-  function sizeCanvas(){
-    W = cv.width = hero.offsetWidth; H = cv.height = hero.offsetHeight;
-  }
+  function sizeCanvas(){ W = cv.width = hero.offsetWidth; H = cv.height = hero.offsetHeight; }
   sizeCanvas(); window.addEventListener('resize', sizeCanvas);
   function newPart(init){
     return { x: Math.random()*W, y: init ? Math.random()*H : H + 8, r: .8 + Math.random()*2.4,
@@ -293,7 +443,6 @@ Hmmmmm! hmmmmm! hmmm! Hmm! hmm! hmm! hmmm!</div>
              hue: 14 + Math.random()*34 };
   }
   for (var i = 0; i < 46; i++) parts.push(newPart(true));
-  /* ===== AUDIO RÉACTIF : le décor et le halo pulsent avec l'extrait ===== */
   var actx = null, analyser = null, freq = null, bass = 0;
   function initAudio(){
     if (actx) return;
@@ -313,15 +462,12 @@ Hmmmmm! hmmmmm! hmmm! Hmm! hmm! hmm! hmmm!</div>
       for (var j = 0; j < n; j++) sum += freq[j];
       bass += ((sum / n / 255) - bass) * .35;
     } else { bass += (0 - bass) * .04; }
-    cRX += (tRX - cRX) * .07; cRY += (tRY - cRY) * .07;
     cPX += (tPX - cPX) * .05; cPY += (tPY - cPY) * .05;
-    var pulse = 1 + bass * .045;
-    card.style.transform = 'rotateX(' + cRX.toFixed(2) + 'deg) rotateY(' + cRY.toFixed(2) + 'deg) scale(' + pulse.toFixed(3) + ')';
-    glow.style.opacity = (.5 + bass * .55).toFixed(2);
     layers.forEach(function(l){
       var d = parseFloat(l.getAttribute('data-depth'));
       l.style.translate = (-cPX * d).toFixed(1) + 'px ' + (-cPY * d).toFixed(1) + 'px';
     });
+    title.style.textShadow = '0 0 ' + (30 + bass * 46).toFixed(0) + 'px rgba(31,216,198,' + (.28 + bass * .4).toFixed(2) + '), 0 0 ' + (12 + bass * 30).toFixed(0) + 'px rgba(255,59,31,' + (bass * .45).toFixed(2) + ')';
     cx.clearRect(0, 0, W, H);
     var boost = 1 + bass * 1.7;
     parts.forEach(function(p, idx){
@@ -334,13 +480,51 @@ Hmmmmm! hmmmmm! hmmm! Hmm! hmm! hmm! hmmm!</div>
     requestAnimationFrame(tick);
   }
   requestAnimationFrame(tick);
+  /* ===== FORMULAIRE D'ACCÈS : WhatsApp OU e-mail obligatoire ===== */
+  var leadForm = document.getElementById('leadForm');
+  var formErr = document.getElementById('formErr');
+  var sendBtn = document.getElementById('sendBtn');
+  leadForm.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var wa = document.getElementById('f-wa').value.replace(/[\s.\-()]/g, '');
+    var mail = document.getElementById('f-mail').value.trim();
+    var nom = document.getElementById('f-name').value.trim();
+    formErr.style.display = 'none';
+    if (!wa && !mail) {
+      formErr.textContent = 'Renseigne ton numéro WhatsApp ou ton adresse e-mail pour recevoir le son.';
+      formErr.style.display = 'block'; return;
+    }
+    if (wa && !/^\+?\d{8,15}$/.test(wa)) {
+      formErr.textContent = 'Ce numéro WhatsApp semble incomplet : vérifie les chiffres.';
+      formErr.style.display = 'block'; return;
+    }
+    if (mail && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)) {
+      formErr.textContent = 'Cette adresse e-mail semble invalide : vérifie-la.';
+      formErr.style.display = 'block'; return;
+    }
+    sendBtn.disabled = true; sendBtn.textContent = 'Envoi en cours...';
+    fetch('https://formspree.io/f/mnpdeowj', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({ nom: nom, whatsapp: wa, email: mail, _subject: 'Nouveau contact NGOLOKANTE (landing)' })
+    }).then(function(r){
+      if (r.ok) {
+        leadForm.style.display = 'none';
+        document.getElementById('gateDone').style.display = 'block';
+      } else { throw new Error('send failed'); }
+    }).catch(function(){
+      sendBtn.disabled = false; sendBtn.textContent = 'Débloquer le téléchargement';
+      formErr.textContent = "L'envoi a échoué (connexion ?). Réessaie dans un instant.";
+      formErr.style.display = 'block';
+    });
+  });
   var bar = document.getElementById('stickybar');
   window.addEventListener('scroll', function(){
-    bar.classList.toggle('show', window.scrollY > 480);
+    bar.classList.toggle('show', window.scrollY > 520);
   }, {passive:true});
   var io = new IntersectionObserver(function(entries){
     entries.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('vis'); io.unobserve(e.target); } });
-  }, {threshold: .12});
+  }, {threshold: .1});
   document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
 </script>
 </body>
