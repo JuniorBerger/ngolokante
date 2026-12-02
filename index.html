@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NGOLOKANTE — HIGHVIE | Téléchargement gratuit</title>
+<meta name="description" content="NGOLOKANTE, le nouveau son de HIGHVIE. La vie m'a ngolokanté, mais je reste debout. Écoute l'extrait et télécharge le MP3 gratuitement.">
+<style>
+  :root{--teal:#1fd8c6;--flame:#ff4a1f;--bg:#0a0f0e;--card:#121917;--line:#22302c;--txt:#f2f5f3;--mut:#b9c6c1}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--txt);line-height:1.6}
+  .wrap{max-width:760px;margin:0 auto;padding:0 20px}
+  /* HERO */
+  .hero{position:relative;text-align:center;padding:84px 20px 64px;overflow:hidden}
+  .hero .scene{position:absolute;inset:0;perspective:1100px;overflow:hidden}
+  .hero .layer{position:absolute;inset:-4%;background:url('cover-ngolokante.jpg') center/cover no-repeat;will-change:transform}
+  .hero .layer.far{filter:blur(14px) brightness(.5) saturate(1.25);transform:scale(1.12)}
+  .hero .layer.mid{opacity:.34;filter:brightness(.75);transform:scale(1.05)}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,15,14,.30),rgba(10,15,14,.90));z-index:1}
+  #embers{position:absolute;inset:0;z-index:1;pointer-events:none}
+  .hero .inner{position:relative;z-index:2}
+  /* CARTE COVER 3D */
+  .card3d-wrap{perspective:1100px;width:min(340px,78vw);margin:6px auto 30px}
+  .card3d{position:relative;transform-style:preserve-3d;will-change:transform;border-radius:16px}
+  .card3d img{display:block;width:100%;border-radius:16px;border:2px solid rgba(31,216,198,.65)}
+  .card3d .glow{position:absolute;inset:-8%;border-radius:24px;background:radial-gradient(closest-side,rgba(255,74,31,.5),rgba(31,216,198,.22) 55%,transparent 75%);filter:blur(18px);z-index:-1;opacity:.55}
+  .card3d .shine{position:absolute;inset:0;border-radius:16px;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.22) 48%,transparent 62%);mix-blend-mode:screen;pointer-events:none}
+  .card3d .depth{position:absolute;left:50%;bottom:-16px;transform:translateX(-50%) translateZ(-46px);font-weight:900;font-size:15px;letter-spacing:6px;color:rgba(31,216,198,.5);white-space:nowrap}
+  .float{animation:floaty 7s ease-in-out infinite}
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+  .badge{display:inline-block;border:1px solid var(--teal);color:var(--teal);font-size:12px;letter-spacing:3px;padding:8px 18px;border-radius:30px;margin-bottom:22px;font-weight:700;background:rgba(10,15,14,.55)}
+  h1{font-size:54px;line-height:1.05;letter-spacing:2px;color:#fff;text-shadow:0 0 26px rgba(31,216,198,.35)}
+  h1 span{color:var(--teal)}
+  .sub{font-size:19px;color:#e6efec;max-width:540px;margin:14px auto 8px}
+  .sub b{color:var(--teal)}
+  .credits{font-size:13.5px;color:var(--mut);margin-bottom:30px;letter-spacing:1px}
+  .cta{display:inline-block;background:var(--flame);color:#fff;font-weight:800;font-size:18px;padding:16px 38px;border-radius:12px;text-decoration:none;margin:6px 0;box-shadow:0 8px 30px rgba(255,74,31,.35);transition:transform .15s ease, box-shadow .15s ease}
+  .cta:hover{transform:translateY(-2px);box-shadow:0 12px 36px rgba(255,74,31,.45)}
+  .cta small{display:block;font-weight:400;font-size:13px;opacity:.92}
+  .cta.teal{background:var(--teal);color:#06231f;box-shadow:0 8px 30px rgba(31,216,198,.28)}
+  /* PLAYER */
+  .player{max-width:560px;margin:34px auto 0;background:rgba(18,25,23,.92);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:flex;align-items:center;gap:16px;text-align:left}
+  .pbtn{flex:none;width:58px;height:58px;border-radius:50%;border:none;background:var(--teal);color:#06231f;font-size:24px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .15s ease}
+  .pbtn:hover{transform:scale(1.06)}
+  .pinfo{flex:1;min-width:0}
+  .pinfo .t{font-weight:800;font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pinfo .a{font-size:13px;color:var(--mut)}
+  .eq{display:flex;gap:3px;align-items:flex-end;height:22px;margin-top:6px}
+  .eq i{display:block;width:4px;height:6px;background:var(--teal);border-radius:2px;opacity:.85}
+  .playing .eq i{animation:eq 0.9s ease-in-out infinite}
+  .eq i:nth-child(2){animation-delay:.15s}.eq i:nth-child(3){animation-delay:.3s}.eq i:nth-child(4){animation-delay:.45s}.eq i:nth-child(5){animation-delay:.6s}.eq i:nth-child(6){animation-delay:.25s}.eq i:nth-child(7){animation-delay:.5s}
+  @keyframes eq{0%,100%{height:6px}50%{height:22px}}
+  .ptime{font-size:12.5px;color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .pbar{height:5px;background:#24322e;border-radius:3px;margin-top:8px;overflow:hidden}
+  .pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--flame))}
+  /* SECTIONS */
+  section{padding:48px 0;border-top:1px solid var(--line)}
+  h2{font-size:24px;color:var(--teal);letter-spacing:2px;margin:0 0 24px;text-align:center}
+  .cover{width:100%;max-width:430px;display:block;margin:0 auto 24px;border-radius:14px;border:2px solid var(--teal);box-shadow:0 14px 44px rgba(0,0,0,.5)}
+  ul.pack{list-style:none;margin:0 0 20px}
+  ul.pack li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:10px;font-size:16px}
+  ul.pack li b{color:var(--teal)}
+  .price{text-align:center;font-size:22px;font-weight:800;margin:18px 0}
+  .price .tag{display:inline-block;background:var(--teal);color:#06231f;padding:10px 26px;border-radius:10px;letter-spacing:1px}
+  .center{text-align:center}
+  .steps{display:grid;gap:12px}
+  .step{background:var(--card);border-left:4px solid var(--teal);border-radius:8px;padding:14px 16px;font-size:15px}
+  .step b{color:var(--teal)}
+  .artiste{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+  .artiste img{width:150px;height:150px;object-fit:cover;border-radius:50%;border:3px solid var(--teal)}
+  .artiste p{flex:1;min-width:240px;font-size:15px;color:#dbe4e0}
+  .artiste p b{color:var(--teal)}
+  /* PAROLES */
+  .lyrics{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px 24px;font-size:15.5px;color:#dbe4e0;white-space:pre-line;max-height:300px;overflow:hidden;position:relative;transition:max-height .5s ease}
+  .lyrics.open{max-height:4000px}
+  .lyrics::after{content:"";position:absolute;left:0;right:0;bottom:0;height:90px;background:linear-gradient(180deg,rgba(18,25,23,0),var(--card));transition:opacity .3s}
+  .lyrics.open::after{opacity:0}
+  .lyrics h3{color:var(--teal);letter-spacing:2px;font-size:15px;margin-bottom:14px}
+  .toggle{display:inline-block;margin-top:16px;background:none;border:1px solid var(--teal);color:var(--teal);font-weight:700;font-size:14.5px;padding:11px 26px;border-radius:10px;cursor:pointer}
+  .faq{margin-bottom:14px;background:var(--card);border-radius:10px;padding:16px}
+  .faq b{color:var(--teal);display:block;margin-bottom:6px}
+  .faq p{font-size:15px;color:#dbe4e0}
+  .share{margin-top:8px}
+  .share a{display:inline-block;background:#25D366;color:#fff;font-weight:700;font-size:15px;padding:12px 26px;border-radius:10px;text-decoration:none}
+  footer{text-align:center;padding:30px 20px 110px;color:#77837e;font-size:13px;border-top:1px solid var(--line)}
+  /* BARRE LECTEUR FIXE */
+  .stickybar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(10,15,14,.94);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:10px 16px;display:flex;align-items:center;gap:14px;transform:translateY(110%);transition:transform .35s ease}
+  .stickybar.show{transform:translateY(0)}
+  .stickybar img{width:46px;height:46px;border-radius:8px;object-fit:cover}
+  .stickybar .sinfo{flex:1;min-width:0}
+  .stickybar .sinfo .t{font-weight:800;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .stickybar .sinfo .a{font-size:12px;color:var(--mut)}
+  .stickybar .dl{background:var(--flame);color:#fff;font-weight:800;font-size:14px;padding:11px 20px;border-radius:9px;text-decoration:none;white-space:nowrap}
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.vis{opacity:1;transform:none}
+  @media(max-width:560px){h1{font-size:38px}.hero{padding:64px 16px 52px}}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="scene" id="scene">
+    <div class="layer far" data-depth="10"></div>
+    <div class="layer mid" data-depth="22"></div>
+  </div>
+  <canvas id="embers"></canvas>
+  <div class="inner">
+    <div class="badge">SINGLE &mdash; HIGHVIE</div>
+    <div class="card3d-wrap float">
+      <div class="card3d" id="card3d">
+        <div class="glow" id="cardGlow"></div>
+        <img src="cover-ngolokante.jpg" alt="Pochette NGOLOKANTE, la case en bois et les artistes">
+        <div class="shine"></div>
+        <div class="depth">HIGHVIE &middot; NGOLOKANTE</div>
+      </div>
+    </div>
+    <h1>NGOLO<span>KANTE</span></h1>
+    <p class="sub">La vie m'a ngolokanté, mais <b>je reste debout</b>. Le son de ceux qui encaissent les coups durs et gardent la tête haute.</p>
+    <p class="credits">FEAT. TOMMY &middot; PROD. STARDECKSOUND</p>
+
+    <div class="player" id="playerBox">
+      <button class="pbtn" id="playBtn" aria-label="Écouter l'extrait">&#9654;</button>
+      <div class="pinfo">
+        <div class="t">NGOLOKANTE &mdash; Extrait (30 s)</div>
+        <div class="a">HIGHVIE feat. Tommy</div>
+        <div class="eq"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="pbar"><i id="pfill"></i></div>
+      </div>
+      <div class="ptime"><span id="cur">0:00</span> / 0:30</div>
+    </div>
+    <audio id="audio" src="extrait-ngolokante-30s.mp3" preload="metadata"></audio>
+
+    <div style="margin-top:30px">
+      <a class="cta" href="https://pixltlue.mychariow.shop/" target="_blank" rel="noopener">Télécharger le son gratuitement<small>MP3 complet, 3 min 07, via la boutique officielle</small></a>
+    </div>
+  </div>
+</div>
+
+<section class="reveal">
+  <div class="wrap">
+    <h2>CE QUE TU RE&Ccedil;OIS</h2>
+    <img class="cover" src="cover-ngolokante.jpg" alt="Cover officielle NGOLOKANTE">
+    <ul class="pack">
+      <li><b>Le MP3 complet</b> de NGOLOKANTE (3 min 07), pochette intégrée, lisible sur tous les téléphones</li>
+      <li><b>Les paroles officielles</b>, refrain et couplet de Tommy inclus</li>
+      <li><b>100 % gratuit</b> : aucun paiement, tu laisses juste ton contact sur la boutique</li>
+    </ul>
+    <div class="price"><span class="tag">GRATUIT</span></div>
+    <div class="center"><a class="cta" href="https://pixltlue.mychariow.shop/" target="_blank" rel="noopener">Je télécharge</a></div>
+  </div>
+</section>
+
+<section class="reveal">
+  <div class="wrap">
+    <h2>COMMENT &Ccedil;A MARCHE</h2>
+    <div class="steps">
+      <div class="step"><b>1.</b> Clique sur <b>Télécharger</b></div>
+      <div class="step"><b>2.</b> Laisse ton contact sur la <b>boutique officielle HIGHVIE</b> (Chariow)</div>
+      <div class="step"><b>3.</b> Télécharge ton <b>MP3</b> immédiatement</div>
+      <div class="step"><b>4.</b> Écoute-le <b>partout</b>, sans connexion</div>
+    </div>
+  </div>
+</section>
+
+<section class="reveal">
+  <div class="wrap">
+    <h2>PAROLES</h2>
+    <div class="lyrics" id="lyrics"><h3>NGOLOKANTE &mdash; PAROLES</h3>Ngolo...kantéeh
+La vie là m'a ngolo skireinnnne
+Ngolo...kanté
+la vie là m'a ngolo
+
+Ngolo...kantéeh
+La vie là m'a ngolo skireinnnne
+Ngolo...kanté
+la vie là m'a ngolo
+
+A force de marché dans les coins ou ya trop de mouement moument
+
+Ça marche dans le quartier en jouant le Mignon, tellement de gens aimerait toucher le Milliononh, parle d'une vie de rêve qui donne le frissononh mais qui n'existeuh qu'a la télévisiononh (télévision onhonhonh)
+
+Pr moi Molo c'est bon vu que la vie c'est devant, on serre les vices et on avance la devise c'est se défend
+Pr moi Molo c'est bon quand c'est ton heure c'est ton heure
+Mêle si
+
+ça fera goulikatchè goulikatchè goulikatchè eh entre les bons Sentier (et les mauvais)
+Et les tourniquet tourniquet tourniquet ehèh t'empêcherons d'être honnête
+
+Wai des gens t'en aura sali comme Mohamed Salah ahah dans le falla ahah mais a trop dribbler tu peut perd ta jambe en plein combat ehèh même si t'es OngBack woohouoooh
+
+Réf
+
+Ngolokantéeh, la vie là m'a ngolokanté,
+Ngolokantéehah, la vie là m'a ngolokanté,
+A force de marché dans les coins mouvementé aheh, la vie la m'a ngolokanté
+Les Mini nga m'ont tourmenté aheh avec leur boody tchangué... Heinhin !!!
+
+Couplet Tommy
+
+La vie c'est pas le Nesquik (yes oh), La vie c'est pas le Nesquik (yes oh)
+la mal chance on l'esquive mais very c'est tentant, kankan mais very c'est tentant voici pourquoi on front
+
+La vie c'est pas le Nesquik, (yes oh) La vie c'est pas le Nesquik (yes oh)
+la mal chance on l'esquive mais very c'est tentant, kankan mais very c'est tentant kankan voici pourquoi on front
+
+16h 3/4 je sort du boulot humhum Embouteillage j'ai la tête sous l'eau (ekieh), cendrier rempli de mego, humhum approvisionnant mon ego
+
+Donc one more Time dans les we, money sexe alcool dans les wé wé wé
+Procastine everyday, ce qui fait de nous des salles gosses dans les wé wé wé
+Hmmmmm! hmmmmm! hmmm! Hmm! hmm! hmm! hmmm!
+Hmmmmm! hmmmmm! hmmm! Hmm! hmm! hmm! hmmm!</div>
+    <div class="center"><button class="toggle" id="lyrBtn">Lire toutes les paroles</button></div>
+  </div>
+</section>
+
+<section class="reveal">
+  <div class="wrap">
+    <h2>L'ARTISTE</h2>
+    <div class="artiste">
+      <img src="portrait-highvie.jpg" alt="HIGHVIE">
+      <p><b>HIGHVIE.</b> Sa musique parle de la vraie vie : les coups durs, les quartiers mouvementés, les rêves qui n'existent qu'à la télévision. Et une conviction qui revient comme un refrain : serrer les dents, avancer, garder la tête haute. <b>NGOLOKANTE, c'est ça : la vie frappe, on reste debout.</b></p>
+    </div>
+  </div>
+</section>
+
+<section class="reveal">
+  <div class="wrap">
+    <h2>QUESTIONS FR&Eacute;QUENTES</h2>
+    <div class="faq"><b>Le son est vraiment gratuit ?</b><p>Oui, 100 % gratuit. Tu laisses ton contact sur la boutique officielle et tu télécharges le MP3 complet tout de suite.</p></div>
+    <div class="faq"><b>C'est quel format ?</b><p>MP3 (3 min 07), pochette intégrée, lisible sur tous les téléphones et lecteurs, sans application.</p></div>
+    <div class="faq"><b>Qui a produit le son ?</b><p>La prod est signée stardeckSound, avec un couplet de Tommy.</p></div>
+    <div class="center" style="margin-top:24px">
+      <a class="cta" href="https://pixltlue.mychariow.shop/" target="_blank" rel="noopener">Télécharger NGOLOKANTE</a>
+      <div class="share"><a href="https://wa.me/?text=%C3%89coute%20NGOLOKANTE%20de%20HIGHVIE%2C%20t%C3%A9l%C3%A9chargement%20gratuit%20%3A%20https%3A%2F%2Fpixltlue.mychariow.shop%2F" target="_blank" rel="noopener">Partager sur WhatsApp</a></div>
+    </div>
+  </div>
+</section>
+
+<footer>&copy; 2026 HIGHVIE &middot; Boutique officielle : pixltlue.mychariow.shop</footer>
+
+<div class="stickybar" id="stickybar">
+  <img src="cover-ngolokante.jpg" alt="NGOLOKANTE">
+  <div class="sinfo"><div class="t">NGOLOKANTE — HIGHVIE</div><div class="a">Téléchargement gratuit</div></div>
+  <a class="dl" href="https://pixltlue.mychariow.shop/" target="_blank" rel="noopener">Télécharger</a>
+</div>
+
+<script>
+  var audio = document.getElementById('audio');
+  var btn = document.getElementById('playBtn');
+  var box = document.getElementById('playerBox');
+  var fill = document.getElementById('pfill');
+  var cur = document.getElementById('cur');
+  function fmt(s){ s = Math.floor(s||0); return '0:' + (s<10?'0':'') + s; }
+  btn.addEventListener('click', function(){
+    if (audio.paused) { audio.play(); } else { audio.pause(); }
+  });
+  audio.addEventListener('play', function(){ btn.innerHTML = '&#10073;&#10073;'; box.classList.add('playing'); });
+  audio.addEventListener('pause', function(){ btn.innerHTML = '&#9654;'; box.classList.remove('playing'); });
+  audio.addEventListener('ended', function(){ btn.innerHTML = '&#9654;'; box.classList.remove('playing'); fill.style.width = '0%'; cur.textContent = '0:00'; });
+  audio.addEventListener('timeupdate', function(){
+    if (audio.duration) { fill.style.width = (audio.currentTime / audio.duration * 100) + '%'; }
+    cur.textContent = fmt(audio.currentTime);
+  });
+  var lyr = document.getElementById('lyrics');
+  var lyrBtn = document.getElementById('lyrBtn');
+  lyrBtn.addEventListener('click', function(){
+    var open = lyr.classList.toggle('open');
+    lyrBtn.textContent = open ? 'Masquer les paroles' : 'Lire toutes les paroles';
+  });
+  /* ===== SCÈNE 3D : parallaxe du décor + carte pochette inclinable ===== */
+  var card = document.getElementById('card3d');
+  var glow = document.getElementById('cardGlow');
+  var layers = document.querySelectorAll('#scene .layer');
+  var tRX = 0, tRY = 0, cRX = 0, cRY = 0, tPX = 0, tPY = 0, cPX = 0, cPY = 0;
+  var hero = document.querySelector('.hero');
+  hero.addEventListener('pointermove', function(e){
+    var r = hero.getBoundingClientRect();
+    var nx = (e.clientX - r.left) / r.width - .5;
+    var ny = (e.clientY - r.top) / r.height - .5;
+    tRY = nx * 17; tRX = -ny * 13; tPX = nx; tPY = ny;
+  });
+  hero.addEventListener('pointerleave', function(){ tRX = 0; tRY = 0; tPX = 0; tPY = 0; });
+  /* ===== BRAISES : particules inspirées des flammes du titre ===== */
+  var cv = document.getElementById('embers'), cx = cv.getContext('2d'), parts = [], W = 0, H = 0;
+  function sizeCanvas(){
+    W = cv.width = hero.offsetWidth; H = cv.height = hero.offsetHeight;
+  }
+  sizeCanvas(); window.addEventListener('resize', sizeCanvas);
+  function newPart(init){
+    return { x: Math.random()*W, y: init ? Math.random()*H : H + 8, r: .8 + Math.random()*2.4,
+             s: .35 + Math.random()*1.05, drift: (Math.random()-.5)*.4, a: .25 + Math.random()*.5,
+             hue: 14 + Math.random()*34 };
+  }
+  for (var i = 0; i < 46; i++) parts.push(newPart(true));
+  /* ===== AUDIO RÉACTIF : le décor et le halo pulsent avec l'extrait ===== */
+  var actx = null, analyser = null, freq = null, bass = 0;
+  function initAudio(){
+    if (actx) return;
+    try {
+      actx = new (window.AudioContext || window.webkitAudioContext)();
+      var src = actx.createMediaElementSource(audio);
+      analyser = actx.createAnalyser(); analyser.fftSize = 256;
+      freq = new Uint8Array(analyser.frequencyBinCount);
+      src.connect(analyser); analyser.connect(actx.destination);
+    } catch(e) { actx = null; }
+  }
+  audio.addEventListener('play', function(){ initAudio(); if (actx && actx.state === 'suspended') actx.resume(); });
+  function tick(){
+    if (analyser && !audio.paused) {
+      analyser.getByteFrequencyData(freq);
+      var sum = 0, n = 9;
+      for (var j = 0; j < n; j++) sum += freq[j];
+      bass += ((sum / n / 255) - bass) * .35;
+    } else { bass += (0 - bass) * .04; }
+    cRX += (tRX - cRX) * .07; cRY += (tRY - cRY) * .07;
+    cPX += (tPX - cPX) * .05; cPY += (tPY - cPY) * .05;
+    var pulse = 1 + bass * .045;
+    card.style.transform = 'rotateX(' + cRX.toFixed(2) + 'deg) rotateY(' + cRY.toFixed(2) + 'deg) scale(' + pulse.toFixed(3) + ')';
+    glow.style.opacity = (.5 + bass * .55).toFixed(2);
+    layers.forEach(function(l){
+      var d = parseFloat(l.getAttribute('data-depth'));
+      l.style.translate = (-cPX * d).toFixed(1) + 'px ' + (-cPY * d).toFixed(1) + 'px';
+    });
+    cx.clearRect(0, 0, W, H);
+    var boost = 1 + bass * 1.7;
+    parts.forEach(function(p, idx){
+      p.y -= p.s * boost; p.x += p.drift + Math.sin((p.y + idx * 40) / 46) * .3;
+      if (p.y < -10) parts[idx] = newPart(false);
+      cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, 6.2832);
+      cx.fillStyle = 'hsla(' + p.hue + ', 96%, ' + (52 + bass * 18) + '%, ' + (p.a * (0.65 + bass * .6)).toFixed(2) + ')';
+      cx.fill();
+    });
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+  var bar = document.getElementById('stickybar');
+  window.addEventListener('scroll', function(){
+    bar.classList.toggle('show', window.scrollY > 480);
+  }, {passive:true});
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('vis'); io.unobserve(e.target); } });
+  }, {threshold: .12});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+</script>
+</body>
+</html>
